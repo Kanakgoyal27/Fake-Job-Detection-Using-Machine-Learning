@@ -16,3 +16,6 @@ Kanak Goyal, Sanskar Singh and Kartik Gulati — Dronacharya Group of Institutio
 
 ## Premium interface update
 A combined local project package now includes the redesigned homepage, login pages and dashboards, with navy and violet styling. Python backend and detection logic are unchanged. The combined package excludes local databases, secrets and virtual environments. The updated interface has not yet been browser-tested or published to this repository; source and third-party asset redistribution permissions remain to be confirmed.
+
+## New homepage
+The redesigned standalone Django homepage template is now committed at `assets/templates/main/main-index.html`. It replaces sample job listings with recruitment safety guidance. The rest of the application is still pending publication; this repository alone is not runnable yet.
