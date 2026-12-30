@@ -1,1 +1,30 @@
-{% extends "base.html" %}{% block content %}<p class="kicker">SCREENING / 02</p><h1>Screening results</h1><div class="grid"><article class="panel"><h2>{{ score }} / 100</h2><meter min="0" max="100" value="{{ score }}"></meter><p>Rule-based warning score, not a fraud probability.</p></article><article class="panel"><h2>Signals found</h2>{% for flag in flags %}<p>⚠ {{ flag }}</p>{% empty %}<p>No configured warning signs found.</p>{% endfor %}</article><article class="panel"><h2>Next steps</h2><p>Verify the employer independently. Never pay for a job or share OTPs.</p><a href="{% url 'jobseaker_analyze_job_post' %}">Screen another →</a></article></div><section class="panel history"><h2>Recommended verification steps</h2><ol class="detail-list"><li>Confirm the vacancy on the employer’s official website.</li><li>Contact the company using a verified contact channel.</li><li>Do not pay fees or share sensitive credentials.</li></ol><a class="button outline" href="{% url 'jobseaker_analysis_report' %}">View screening history</a></section>{% endblock %}
+{% extends "base.html" %}
+{% block content %}
+<p class="kicker">SCREENING / 02</p>
+<h1>Screening results</h1>
+<div class="grid">
+<article class="panel">
+{% if score >= 60 %}
+<h2 style="color:#ef4444">High risk — suspicious advertisement</h2>
+<p>Do not proceed until the employer and offer have been independently verified.</p>
+{% elif score >= 25 %}
+<h2 style="color:#d97706">Moderate risk — caution advised</h2>
+<p>Investigate the warning signs before applying.</p>
+{% else %}
+<h2>Low warning score — verification still needed</h2>
+<p>Few or no weighted warning signs were detected. This does not establish authenticity.</p>
+{% endif %}
+<h2>{{ score }} / 100</h2>
+<div role="meter" aria-label="Recruitment warning score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ score }}" style="height:14px;background:#64748b55;border-radius:20px;overflow:hidden">
+<div style="height:100%;width:{{ score }}%;background:{% if score >= 60 %}#ef4444{% elif score >= 25 %}#d97706{% else %}#64748b{% endif %};border-radius:20px"></div>
+</div>
+<p>Rule-based warning score, not a fraud probability.</p>
+<small>0–24: Low warning · 25–59: Moderate · 60–100: High</small>
+</article>
+<article class="panel"><h2>Signals found</h2>
+{% for flag in flags %}<p>⚠ {{ flag }}</p>{% empty %}<p>No configured warning signs found.</p>{% endfor %}
+</article>
+<article class="panel"><h2>Next steps</h2><p>Verify the employer independently. Never pay for a job or share OTPs.</p><a href="{% url 'jobseaker_analyze_job_post' %}">Screen another →</a></article>
+</div>
+<section class="panel history"><h2>Recommended verification steps</h2><ol class="detail-list"><li>Confirm the vacancy on the employer’s official website.</li><li>Contact the company using a verified contact channel.</li><li>Do not pay fees or share sensitive credentials.</li></ol><a class="button outline" href="{% url 'jobseaker_analysis_report' %}">View screening history</a></section>
+{% endblock %}
