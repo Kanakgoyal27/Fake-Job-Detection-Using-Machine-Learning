@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Reveal local secrets and private data
+.env
+.local-secret
+.venv/
+venv/
+*.sqlite3
+media/
+*.sql
