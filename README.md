@@ -13,3 +13,6 @@ Source and assets are pending publication and redistribution permission review. 
 
 ## Academic team
 Kanak Goyal, Sanskar Singh and Kartik Gulati — Dronacharya Group of Institutions, CSE (AI & ML).
+
+## Premium interface update
+A combined local project package now includes the redesigned homepage, login pages and dashboards, with navy and violet styling. Python backend and detection logic are unchanged. The combined package excludes local databases, secrets and virtual environments. The updated interface has not yet been browser-tested or published to this repository; source and third-party asset redistribution permissions remain to be confirmed.
