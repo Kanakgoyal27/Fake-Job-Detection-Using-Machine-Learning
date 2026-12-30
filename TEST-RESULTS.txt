@@ -1,0 +1,1 @@
+V7: Django system check: zero issues. Three automated tests passed using bundled Django 4.1.3. JavaScript syntax check passed. Windows launcher, Django 5.2 and interactive browser behavior not tested. Checklist state resets on reload. No trained ML classifier.
