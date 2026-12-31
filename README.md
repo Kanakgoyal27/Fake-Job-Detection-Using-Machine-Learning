@@ -88,13 +88,21 @@ start-windows.bat
 
 The launcher creates a virtual environment, installs dependencies, generates a local secret key, applies database migrations, creates an administrator if needed, checks Django configuration and starts the development server.
 
-Open **http://127.0.0.1:8000/** in your browser.
+The existing launcher uses port 8000. To avoid conflicts with older running servers, port **8001** is recommended. After initial setup, stop the launcher server with Ctrl+C, then run the following from the project directory:
+
+```cmd
+set DJANGO_DEBUG=1
+set /p DJANGO_SECRET_KEY=<.local-secret
+.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8001
+```
+
+Open **http://127.0.0.1:8001/** in your browser. Keep the server window open.
 
 ### Administrator access
 
 On the first startup, the launcher creates the administrator username **admin** with a randomly generated password displayed in CMD. Save it securely. Existing administrator passwords are not overwritten.
 
-Open http://127.0.0.1:8000/admin-login to sign in. Use Accounts to approve registered job seekers.
+Open http://127.0.0.1:8001/admin-login to sign in when using the recommended port. Use Accounts to approve registered job seekers.
 
 To reset the administrator password, open a separate CMD window in the project directory after initial setup:
 
@@ -102,6 +110,8 @@ To reset the administrator password, open a separate CMD window in the project d
 set DJANGO_DEBUG=1
 .venv\Scripts\python.exe manage.py changepassword admin
 ```
+
+If login fails after a password reset, stop older Django servers, start the project on port 8001 as shown above, and try the admin login in an incognito window with manually entered credentials.
 
 ### Manual Windows setup
 
@@ -116,7 +126,7 @@ set DJANGO_DEBUG=1
 python manage.py migrate
 python setup_admin.py
 python manage.py check
-python manage.py runserver 127.0.0.1:8000
+python manage.py runserver 127.0.0.1:8001
 ```
 
 ## Project structure
